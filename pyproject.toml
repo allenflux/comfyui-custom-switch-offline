@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-custom-switch-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI_Custom_Switch with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "2.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-custom-switch-offline"
+Upstream = "https://github.com/tritant/ComfyUI_Custom_Switch.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI_Custom_Switch (Offline)"
+Icon = ""
