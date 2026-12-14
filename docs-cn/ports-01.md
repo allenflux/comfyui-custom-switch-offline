@@ -1,4 +1,4 @@
-# ComfyUI\_Custom\_Switch · 接线图册
+# Custom Switch · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -16,15 +16,7 @@
 
 工作流标识 `AutomaticImageSwitcher`　·　菜单 `Logic`
 
-```mermaid
-flowchart LR
-    N["Automatic Image Switch (3 inputs)"]
-    B["image_1 · IMAGE<br/>image_2 · IMAGE<br/>image_3 · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Automatic Image Switch (3 inputs) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -39,13 +31,7 @@ flowchart LR
 
 工作流标识 `OrchestratorNodeGroupBypasser`　·　菜单 `Logic`
 
-```mermaid
-flowchart LR
-    N["Orchestrator Group Bypasser"]
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Orchestrator Group Bypasser · 接线图](art/node-002.svg)
 
 可作为工作流执行终点。
 
@@ -55,13 +41,7 @@ flowchart LR
 
 工作流标识 `OrchestratorNodeGroupMuter`　·　菜单 `Logic`
 
-```mermaid
-flowchart LR
-    N["Orchestrator Group Muter"]
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Orchestrator Group Muter · 接线图](art/node-003.svg)
 
 可作为工作流执行终点。
 
@@ -71,13 +51,7 @@ flowchart LR
 
 工作流标识 `OrchestratorNodeToogle`　·　菜单 `Logic`
 
-```mermaid
-flowchart LR
-    N["OrchestratorNode Bypass autoconfig"]
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![OrchestratorNode Bypass autoconfig · 接线图](art/node-004.svg)
 
 可作为工作流执行终点。
 
@@ -87,13 +61,7 @@ flowchart LR
 
 工作流标识 `OrchestratorNodeMuter`　·　菜单 `Logic`
 
-```mermaid
-flowchart LR
-    N["OrchestratorNode Muter autoconfig"]
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![OrchestratorNode Muter autoconfig · 接线图](art/node-005.svg)
 
 可作为工作流执行终点。
 
