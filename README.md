@@ -1,48 +1,72 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Custom Switch · 在画布上切换整组节点的旁路状态"></h1>
+# Custom Switch
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/017-fallback-image.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-在多路图像输入间切换，并通过画布控件管理单个节点或整组节点的停用与旁路状态。适合在同一张工作流里切换不同的后处理方案。
+## 简介
 
-## 使用示例
+在多路图像输入间切换，并通过画布控件管理单个节点或整组节点的停用与旁路状态。
 
-![准备两条处理分支 → 为分支建立节点组 → 切换节点组旁路 → 对比处理前后效果](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 在多路图像输入之间自动切换
+- 分别控制节点或节点组的停用状态
+- 为整组节点设置旁路
+
+<a name="catalog"></a>
+
+[查看全部 5 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>切换节点组旁路对比效果</summary>
+
+把两套后处理方案分别放入节点组，用画布控件切换旁路或停用状态。固定输入图像后，就能直接比较不同处理步骤的效果。
+
+相关节点　[Orchestrator Group Bypasser](docs-cn/ports-01.md#node-2)
+
+![切换节点组旁路对比效果](docs-cn/art/workflow.svg)
+
+![Orchestrator Group Bypasser 接线图](docs-cn/art/node-002.svg)
+
+</details>
+
+<details>
+<summary>备用图像输入</summary>
+
+只接入 `image_2`，用纯色图检查首路输入缺失时的自动切换。
+
+示例节点　[Automatic Image Switch (3 inputs)](docs-cn/ports-01.md#node-1)
+
+![备用图像输入](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[备用图像输入 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/017-fallback-image.json)
+
+预览图尺寸应为 `96 × 64` 像素。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **2.0.4**　·　**5** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-custom-switch-offline@2.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Automatic Image Switch (3 inputs)**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Orchestrator Group Bypasser`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Automatic Image Switch (3 inputs)](docs-cn/ports-01.md#node-1) | `AutomaticImageSwitcher` | 0 / 3 | `IMAGE` |
-| [Orchestrator Group Bypasser](docs-cn/ports-01.md#node-2) | `OrchestratorNodeGroupBypasser` | 0 / 0 | 执行终点 |
-| [Orchestrator Group Muter](docs-cn/ports-01.md#node-3) | `OrchestratorNodeGroupMuter` | 0 / 0 | 执行终点 |
-| [OrchestratorNode Bypass autoconfig](docs-cn/ports-01.md#node-4) | `OrchestratorNodeToogle` | 0 / 0 | 执行终点 |
-| [OrchestratorNode Muter autoconfig](docs-cn/ports-01.md#node-5) | `OrchestratorNodeMuter` | 0 / 0 | 执行终点 |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
